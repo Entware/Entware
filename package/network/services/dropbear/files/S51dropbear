@@ -57,7 +57,10 @@ start()
 
 	rm -f "$PIDFILE"
 
-	if ! "$DROPBEAR" -p "$PORT" -P "$PIDFILE"; then
+	if ! (
+		set -f
+		"$DROPBEAR" -p "$PORT" -P "$PIDFILE" ${OPTS:-}
+	); then
 		echo -e "            $ansi_red failed. $ansi_std"
 		return 1
 	fi
