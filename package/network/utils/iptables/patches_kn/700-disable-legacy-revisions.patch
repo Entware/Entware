@@ -74,7 +74,22 @@
  	{
  		.family        = NFPROTO_UNSPEC,
  		.name          = "NOTRACK",
-@@ -366,6 +369,7 @@ static struct xtables_target ct_target_r
+@@ -349,6 +352,7 @@
+ 		.userspacesize = offsetof(struct xt_ct_target_info_v1, ct),
+ 		.init          = notrack_ct1_tg_init,
+ 	},
++#endif
+ 	{
+ 		.family        = NFPROTO_UNSPEC,
+ 		.name          = "NOTRACK",
+@@ -360,12 +364,14 @@
+ 		.userspacesize = offsetof(struct xt_ct_target_info_v1, ct),
+ 		.init          = notrack_ct2_tg_init,
+ 	},
++#ifndef NO_LEGACY
+ 	{
+ 		.family        = NFPROTO_UNSPEC,
+ 		.name          = "NOTRACK",
  		.revision      = 0,
  		.version       = XTABLES_VERSION,
  	},

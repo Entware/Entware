@@ -16,7 +16,7 @@ PKG_VERSION:=1.4.21
 ifndef CONFIG_PACKAGE_opt-ndmsv2
   PKG_RELEASE:=5
 else
-  PKG_RELEASE:=6
+  PKG_RELEASE:=7
 endif
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
